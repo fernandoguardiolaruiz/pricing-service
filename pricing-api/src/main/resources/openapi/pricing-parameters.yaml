@@ -1,0 +1,33 @@
+components:
+  parameters:
+    ApplicationDateParam:
+      name: applicationDate
+      in: query
+      required: true
+      description: Application date used to determine the applicable price
+      schema:
+        type: string
+        format: date-time
+        example: "2020-06-14T10:00:00Z"
+
+    ProductIdParam:
+      name: productId
+      in: query
+      required: true
+      description: Product identifier
+      schema:
+        type: integer
+        format: int32
+        minimum: 1
+        example: 35455
+
+    BrandIdParam:
+      name: brandId
+      in: query
+      required: true
+      description: Brand identifier
+      schema:
+        type: integer
+        format: int32
+        minimum: 1
+        example: 1

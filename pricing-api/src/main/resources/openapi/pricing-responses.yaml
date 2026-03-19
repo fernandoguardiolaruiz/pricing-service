@@ -1,0 +1,30 @@
+components:
+  responses:
+    PriceResponse:
+      description: Successful response with pricing information
+      content:
+        application/json:
+          schema:
+            $ref: "pricing-schemas.yaml#/components/schemas/Price"
+
+    Error400:
+      description: Bad Request
+      content:
+        application/json:
+          schema:
+            $ref: "./pricing-schemas.yaml#/components/schemas/ErrorMessage"
+
+    Error404:
+      description: Not Found
+      content:
+        application/json:
+          schema:
+            $ref: "./pricing-schemas.yaml#/components/schemas/ErrorMessage"
+
+    Error500:
+      description: Internal Server Error
+      content:
+        application/json:
+          schema:
+            $ref: "./pricing-schemas.yaml#/components/schemas/ErrorMessage"
+

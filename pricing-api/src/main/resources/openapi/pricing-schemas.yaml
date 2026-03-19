@@ -1,0 +1,76 @@
+components:
+  schemas:
+    Money:
+      type: object
+      additionalProperties: false
+      properties:
+        amount:
+          type: number
+          format: decimal
+          minimum: 0
+          multipleOf: 0.01
+          example: 19.99
+        currency:
+          type: string
+          example: USD
+      required: [ amount, currency ]
+
+    Price:
+      type: object
+      additionalProperties: false
+      properties:
+        productId:
+          type: integer
+          format: int32
+          minimum: 1
+          example: 35455
+        brandId:
+          type: integer
+          format: int32
+          minimum: 1
+          example: 1
+        rateId:
+          type: integer
+          format: int32
+          minimum: 1
+          example: 1
+        startDate:
+          type: string
+          format: date-time
+          example: "2020-06-14T00:00:00Z"
+        endDate:
+          type: string
+          format: date-time
+          example: "2020-12-31T23:59:59Z"
+        price:
+          $ref: '#/components/schemas/Money'
+      required: [ productId, brandId, rateId, startDate, endDate, price ]
+
+    ErrorMessage:
+      type: object
+      additionalProperties: false
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+          example: "INVALID_REQUEST"
+        message:
+          type: string
+          example: "The request parameters are invalid."
+        details:
+          type: array
+          items:
+            type: string
+          example:
+            - "applicationDate must be provided"
+            - "productId must be positive"
+        timestamp:
+          type: string
+          format: date-time
+          example: "2026-03-17T10:00:00Z"
+
+
+
+

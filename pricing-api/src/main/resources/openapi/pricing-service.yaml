@@ -1,0 +1,35 @@
+openapi: 3.0.3
+info:
+  title: Price API
+  version: 1.0.0
+  description: API for retrieving the applicable price for a product and brand at a given date.
+
+servers:
+  - url: http://localhost:8080
+    description: Local environment
+
+tags:
+  - name: Price
+    description: Pricing query operations
+
+paths:
+  /prices:
+    get:
+      tags:
+        - Price
+      summary: Get applicable price
+      description: Returns the applicable price for a product, brand, and application date.
+      operationId: getApplicablePrice
+      parameters:
+        - $ref: './pricing-parameters.yaml#/components/parameters/ApplicationDateParam'
+        - $ref: './pricing-parameters.yaml#/components/parameters/ProductIdParam'
+        - $ref: './pricing-parameters.yaml#/components/parameters/BrandIdParam'
+      responses:
+        '200':
+          $ref: './pricing-responses.yaml#/components/responses/PriceResponse'
+        '400':
+          $ref: './pricing-responses.yaml#/components/responses/Error400'
+        '404':
+          $ref: './pricing-responses.yaml#/components/responses/Error404'
+        '500':
+          $ref: './pricing-responses.yaml#/components/responses/Error500'

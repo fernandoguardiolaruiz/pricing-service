@@ -1,0 +1,57 @@
+# ========================
+# IntelliJ IDEA
+# ========================
+.idea/
+*.iml
+*.iws
+/out/
+
+# ========================
+# Maven
+# ========================
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+# ========================
+# Java / JVM
+# ========================
+*.class
+*.log
+*.ctxt
+
+# ========================
+# Spring Boot
+# ========================
+*.log
+logs/
+
+# ========================
+# OS files
+# ========================
+.DS_Store
+Thumbs.db
+
+# ========================
+# Environment / config
+# ========================
+.env
+.env.*
+application-local.yml
+application-local.properties
+
+# ========================
+# Build tools
+# ========================
+.gradle/
+build/
+
+# ========================
+# Misc
+# ========================
+*.swp
+*.swo
+*~
